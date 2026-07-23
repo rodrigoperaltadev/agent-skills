@@ -1,0 +1,14 @@
+version: 1
+backend: local          # local | github | jira | notion — ONE per project (single source of truth)
+# backend-specific keys (only for the chosen remote backend):
+# repo: owner/name        # github
+# board_id: "..."         # trello (creds via env TRELLO_API_KEY/TRELLO_TOKEN — never store here)
+# project_key: PROJ       # jira
+# database_id: "..."      # notion
+flow:
+  template: dev         # basic | dev | personal | custom
+  states: [backlog, todo, in-progress, in-review, done, blocked, dropped]
+  terminal: [done, dropped]   # closed outcomes — reachable from any state
+id:                     # local only — remote backends assign their own id
+  prefix: BL            # item id prefix
+  next: 1               # next id number; incremented on each add

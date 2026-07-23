@@ -1,0 +1,22 @@
+# Flow templates for the backlog skill.
+# Setup copies a template's `states` (+ `terminal`) into .backlog/config.yml under `flow`.
+# Flow is CONFIG, not code: the state machine reads these ordered lists.
+# `terminal` states are closed outcomes (reachable from ANY state); the rest are the active pipeline.
+templates:
+  # Minimal kanban. Universal starting point.
+  basic:
+    states: [backlog, todo, in-progress, done, dropped]
+    terminal: [done, dropped]
+
+  # Dev-oriented. `in-review` maps to the PR cycle; `blocked` is a side state.
+  dev:
+    states: [backlog, todo, in-progress, in-review, done, blocked, dropped]
+    terminal: [done, dropped]
+
+  # Personal / GTD-lite. `waiting` = blocked on a third party.
+  personal:
+    states: [inbox, next, in-progress, waiting, done, dropped]
+    terminal: [done, dropped]
+
+# Custom flow: set `template: custom` in .backlog/config.yml and define your own ordered
+# `states` + `terminal`. The engine supports any ordered list; keep at least one terminal state.

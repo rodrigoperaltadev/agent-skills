@@ -1,0 +1,11 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "notGrouped": "bottom",
+  "groupings": [
+    {
+      "title": "Backlog",
+      "description": "Manage a project backlog over a pluggable backend, with quality gates that keep the backlog healthy.",
+      "skills": ["backlog-manager"]
+    }
+  ]
+}
